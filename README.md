@@ -705,8 +705,6 @@ Presets use `bulk()` when they need a final operation such as trimming or collap
 A custom preset can be a small function that composes existing operations:
 
 ```python
-import re
-
 from normie import Normie, TextInput, TextOutput, bulk
 
 
@@ -856,12 +854,12 @@ For a reusable identifier, prefer the built-in `identifier()` preset; this longe
 from normie import Normie
 
 messages = Normie([
-    "The secret is confidential.",
+    "Trust is confidential.",
     "This message is public.",
 ])
 
 messages.obscene(
-    ["secret", "confidential"],
+    ["trust", "confidential"],
     "f**k",
     character="*",
     constant=3,
@@ -874,7 +872,7 @@ Output:
 
 ```python
 [
-    "t***t is c***l.",
+    "T***t is c***l.",
     "This message is public.",
 ]
 ```
@@ -915,15 +913,3 @@ The intended workflow is straightforward:
 4. Use `bulk()` for custom final steps across a batch.
 
 **A small text utility should make normalization explicit, predictable, and easy to audit. That is the point.**
-
-## Tests
-
-The project includes a standard-library `unittest` suite covering construction, bulk handling, every transformation, every filter mode, the three obscene modes, `constant`, matching boundaries, validation failures, and all seven presets.
-
-Run the suite from the project root:
-
-```bash
-python -m unittest discover -v
-```
-
-No third-party test dependency is required.
